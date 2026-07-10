@@ -13,6 +13,14 @@ const patterns = [
         },
     ],
     [
+        /MULTIPL(Y|IED)/g, {
+            classes: ["multiply"],
+            strFormat: {
+                case: "title",
+            },
+        },
+    ],
+    [
         /LOCK(ING|ED)?( ?OUT)?/g, {
             classes: ["lock"],
             strFormat: {
