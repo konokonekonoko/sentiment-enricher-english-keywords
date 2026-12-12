@@ -84,10 +84,54 @@
   color: #8b1a1a;
 }
 
+/* Aspect colors (the color word after ASPECT:) */
+.er-aspectcolor {
+  font-weight: bold;
+}
+
+.er-color-red {
+  color: #c62828;
+}
+
+.er-color-blue {
+  color: #1565c0;
+}
+
+.er-color-yellow {
+  color: #b59a00;
+}
+
+.er-color-purple {
+  color: #7b1fa2;
+}
+
+.er-color-orange {
+  color: #e65100;
+}
+
+.er-color-green {
+  color: #2e7d32;
+}
+
+/* White gets a dark outline so it stays readable on light backgrounds */
+.er-color-white {
+  color: #ffffff;
+  text-shadow: 0 0 1px #000000, 0 0 1px #000000;
+}
+
+.er-color-black {
+  color: #000000;
+}
+
+.er-color-steel {
+  color: #71797e;
+}
+
 /* Ability tags and NPC keywords */
 .er-affinity,
 .er-primary,
 .er-aspect,
+.er-passive,
 .er-free,
 .er-anytime,
 .er-range,
