@@ -1,4 +1,5 @@
 import patterns from "./enricher-config.js";
+import { registerAttributeHooks } from "./attribute-colors.js";
 
 // Inject Enricher Configs
 Hooks.once("init", async () => {
@@ -10,4 +11,5 @@ Hooks.once("init", async () => {
 
   console.log(`Initializing Sentiment Enricher Module: ${displayName}`)
   CONFIG.Sentiment.EnricherConfigs[internalName] = patterns;
+  registerAttributeHooks();
 });

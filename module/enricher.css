@@ -6,24 +6,51 @@
 .er-rolltorecover,
 .er-rolltoreflect,
 .er-seize,
-.er-stat,
 .er-attribute {
   font-style: italic;
 }
 
-/* Swing and Colors */
-.er-dyed,
-.er-wild {
-  color: #7b1fa2;
+/* Stats */
+.er-stat {
+  font-weight: bold;
 }
 
-/* Swing: gradient through the main Colors */
-.er-swing {
+/* Wild is the colourless roll */
+.er-wild {
+  color: #7f8c8d;
+}
+
+.er-rainbow {
   color: #b59a00; /* fallback */
-  background-image: linear-gradient(90deg, #c62828, #e65100, #b59a00, #2e7d32, #1565c0, #7b1fa2);
+  background-image: linear-gradient(90deg, #c62828, #e65100, #b59a00, #2e7d32, #1565c0, #7b1fa2, #c62828);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  animation: er-rainbow-shift 12s linear infinite;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+@keyframes er-rainbow-shift {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+@keyframes er-flame-rise {
+  from { background-position: 50% 0%; }
+  to { background-position: 50% 200%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .er-rainbow,
+  .er-ignite,
+  .er-multiply,
+  .er-push,
+  .er-break,
+  .er-block,
+  .er-knockback {
+    animation: none;
+  }
 }
 
 /* Turn structure */
@@ -48,23 +75,32 @@
   font-weight: bold;
 }
 
-/* Ignite and its effects */
 .er-ignite,
 .er-multiply,
 .er-push,
 .er-break,
 .er-block,
 .er-knockback {
-  color: #d95302;
+  color: #d84315; /* fallback */
+  background-image: linear-gradient(0deg, #d98200, #e65100 25%, #c62828 50%, #e65100 75%, #d98200);
+  background-size: 100% 200%;
+  animation: er-flame-rise 6s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Lock and its effects */
 .er-lock,
-.er-exhaust,
 .er-sprint,
 .er-tag,
 .er-prop {
   color: #a37a00;
+}
+
+/* Exhaust */
+.er-exhaust {
+  color: #a0522d;
 }
 
 /* Wounds */
@@ -73,27 +109,30 @@
   color: #f00000;
 }
 
+/* Die Statuses */
+.er-lock,
+.er-exhaust,
+.er-ignite,
 .er-wound {
   font-weight: bold;
 }
 
 /* Recovery */
+.er-rolltorecover,
 .er-breathe,
 .er-rest {
-  color: #2e7d32;
+  color: #3e9a5a;
 }
 
 /* Allies and Gifts */
+.er-gift,
 .er-link,
-.er-support {
+.er-support,
+.er-burn {
   color: #1b00b6;
 }
 
-.er-burn {
-  color: #8b1a1a;
-}
-
-/* Aspect colors (the color word after ASPECT:) */
+/* Aspect colors */
 .er-aspectcolor {
   font-weight: bold;
 }
@@ -122,8 +161,9 @@
   color: #2e7d32;
 }
 
-/* White gets a dark outline */
-.er-color-white {
+/* White gets a dark outline so it stays readable on light backgrounds */
+.er-color-white,
+.er-lightcolor {
   color: #ffffff;
   text-shadow: 0 0 1px #000000, 0 0 1px #000000;
 }
