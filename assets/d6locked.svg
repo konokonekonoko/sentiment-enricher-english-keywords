@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64">
+  <defs>
+    <mask id="d6-locked-mask">
+      <rect width="100" height="100" fill="white"/>
+      <path d="M 44 52 A 15 15 0 1 1 56 52 L 64 78 L 36 78 Z"
+        fill="black" stroke="black" stroke-width="8" stroke-linejoin="miter"/>
+    </mask>
+  </defs>
+  <rect x="5" y="5" width="90" height="90" rx="5" fill="white" mask="url(#d6-locked-mask)"/>
+</svg>

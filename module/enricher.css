@@ -6,15 +6,24 @@
 .er-rolltorecover,
 .er-rolltoreflect,
 .er-seize,
+.er-stat,
 .er-attribute {
   font-style: italic;
 }
 
 /* Swing and Colors */
-.er-swing,
 .er-dyed,
 .er-wild {
   color: #7b1fa2;
+}
+
+/* Swing: gradient through the main Colors */
+.er-swing {
+  color: #b59a00; /* fallback */
+  background-image: linear-gradient(90deg, #c62828, #e65100, #b59a00, #2e7d32, #1565c0, #7b1fa2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Turn structure */
@@ -113,7 +122,7 @@
   color: #2e7d32;
 }
 
-/* White gets a dark outline so it stays readable on light backgrounds */
+/* White gets a dark outline */
 .er-color-white {
   color: #ffffff;
   text-shadow: 0 0 1px #000000, 0 0 1px #000000;
@@ -125,6 +134,12 @@
 
 .er-color-steel {
   color: #71797e;
+}
+
+/* Official statuses */
+.er-status {
+  color: rgb(134, 48, 155);
+  font-weight: bold;
 }
 
 /* Ability tags and NPC keywords */
@@ -140,3 +155,42 @@
 .er-vulnerability {
   font-weight: bold;
 }
+
+/* Keep each icon on the same line as its keyword */
+.er-icon {
+  white-space: nowrap;
+}
+
+.er-icon-fa::before {
+  display: inline-block;
+  margin-right: 0.2em;
+  font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free";
+  font-weight: 900;
+  font-style: normal;
+  text-shadow: none;
+}
+
+.er-rolltodye::before { content: "\f522"; } /* dice */
+.er-rolltodo::before { content: "\f6cf"; } /* dice-d20 */
+.er-rolltoreflect::before { content: "\f5dc"; } /* brain */
+.er-rolltorecover::before { content: "\f21e"; } /* heart-pulse */
+.er-swing::before { content: "\f630"; } /* masks-theater */
+.er-clash::before { content: "\f0e7"; } /* bolt */
+.er-ignite::before { content: "\f06d"; } /* fire */
+
+.er-icon-d6::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.2em;
+  vertical-align: -0.1em;
+  background-color: currentColor;
+  -webkit-mask: var(--er-icon) center / contain no-repeat;
+  mask: var(--er-icon) center / contain no-repeat;
+}
+
+.er-attribute::before { --er-icon: url("../assets/d6.svg"); }
+.er-lock::before { --er-icon: url("../assets/d6locked.svg"); }
+.er-exhaust::before { --er-icon: url("../assets/d6exhausted.svg"); }
+.er-wound::before { --er-icon: url("../assets/d6wounded.svg"); }
